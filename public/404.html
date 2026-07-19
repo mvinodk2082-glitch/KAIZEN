@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Kaizen Portal 2.0</title>
+    <script>
+      // SPA fallback for GitHub Pages: preserve deep-link path, then load index.html.
+      // See https://github.com/rafgraph/spa-github-pages
+      sessionStorage.setItem(
+        "kaizen-spa-redirect",
+        location.pathname + location.search + location.hash
+      );
+      var base = "/KAIZEN/";
+      location.replace(base);
+    </script>
+  </head>
+  <body></body>
+</html>
