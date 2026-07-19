@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/KAIZEN/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kaizen Portal 2.0</title>
+    <script>
+      // Restore deep-link after GitHub Pages 404.html redirect
+      (function () {
+        var redirect = sessionStorage.getItem("kaizen-spa-redirect");
+        if (redirect) {
+          sessionStorage.removeItem("kaizen-spa-redirect");
+          var base = "/KAIZEN";
+          if (redirect.indexOf(base) === 0) {
+            history.replaceState(null, "", redirect);
+          }
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/KAIZEN/assets/index-f0kIukL6.js"></script>
+    <link rel="stylesheet" crossorigin href="/KAIZEN/assets/index-CqkGTq6P.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
+
