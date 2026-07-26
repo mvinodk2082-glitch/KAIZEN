@@ -11,6 +11,7 @@ import Teams from "./pages/Teams";
 import Users from "./pages/Users";
 import Settings from "./pages/Settings";
 import Profile from "./pages/Profile";
+import Help from "./pages/Help";
 import KaizenDetail from "./pages/KaizenDetail";
 
 // Vite injects BASE_URL from vite.config.js `base` (e.g. "/KAIZEN/" on GitHub Pages).
@@ -34,6 +35,7 @@ export default function App() {
             <Route path="teams" element={<Teams />} />
             <Route path="users" element={<Users />} />
             <Route path="settings" element={<Settings />} />
+            <Route path="help" element={<Help />} />
             <Route path="profile" element={<Profile />} />
             <Route path="kaizens/:id" element={<KaizenDetail />} />
             <Route path="*" element={<Navigate to="/" replace />} />

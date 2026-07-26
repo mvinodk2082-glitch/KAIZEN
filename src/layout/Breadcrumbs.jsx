@@ -10,6 +10,7 @@ const LABELS = {
   teams: "Teams",
   users: "User Management",
   settings: "Settings",
+  help: "Help & training",
   profile: "Profile",
   kaizens: "Kaizens",
 };

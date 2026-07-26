@@ -4,6 +4,10 @@ import Sidebar from "./Sidebar";
 import TopBar from "./TopBar";
 import Breadcrumbs from "./Breadcrumbs";
 import KaizenDrawer from "../components/KaizenDrawer";
+import PilotBanner from "../components/PilotBanner";
+import OnboardingTour from "../components/OnboardingTour";
+import PageTip from "../components/PageTip";
+import FeedbackWidget from "../components/FeedbackWidget";
 import { useKaizenStore } from "../store/KaizenStore";
 
 export default function AppShell() {
@@ -30,11 +34,15 @@ export default function AppShell() {
           onToggleCollapse={() => setCollapsed((v) => !v)}
         />
         <main className="app-content">
+          <PilotBanner />
           <Breadcrumbs />
+          <PageTip />
           <Outlet />
         </main>
       </div>
       <KaizenDrawer />
+      <OnboardingTour />
+      <FeedbackWidget />
       {toast && <div className="toast" role="status">{toast}</div>}
     </div>
   );

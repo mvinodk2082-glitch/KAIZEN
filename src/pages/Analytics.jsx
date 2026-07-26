@@ -110,6 +110,50 @@ export default function Analytics() {
             100
         );
 
+  const reportParityFields = [
+    { field: "Kaizen ID", status: "Ready", note: "Unchanged format (e.g. CS2026_0281)" },
+    { field: "Title / owner / team", status: "Ready", note: "Included in CSV export" },
+    { field: "Status lifecycle", status: "Ready", note: "Draft → Completed / Rejected" },
+    { field: "High impact flag", status: "Ready", note: "In grid + export" },
+    { field: "Productivity hours / year", status: "Ready", note: "Formula-backed field" },
+    { field: "Citation count", status: "Ready", note: "Reuse metric for regulatory storytelling" },
+    { field: "HOS element", status: "Ready", note: "Distribution chart + export" },
+    { field: "Team contribution", status: "Ready", note: "Bar charts + team stats" },
+    { field: "Scheduled email packs", status: "Gap", note: "Needs backend job (post-pilot)" },
+    { field: "PDF management pack", status: "Gap", note: "CSV first; PDF later" },
+  ];
+
+  function exportFullReport() {
+    exportCsv("analytics-kaizens-parity.csv", kaizens, [
+      { key: "id", label: "Kaizen ID" },
+      { key: "title", label: "Title" },
+      {
+        key: "owner",
+        label: "Owner",
+        accessor: (r) => getUser(r.ownerId)?.name,
+      },
+      {
+        key: "team",
+        label: "Team",
+        accessor: (r) => teamStats.find((t) => t.id === r.teamId)?.name || r.teamId,
+      },
+      { key: "status", label: "Status" },
+      { key: "type", label: "Type" },
+      {
+        key: "highImpact",
+        label: "High Impact",
+        accessor: (r) => (r.highImpact ? "Yes" : "No"),
+      },
+      { key: "hosElement", label: "HOS Element" },
+      { key: "citationCount", label: "Citation Count" },
+      { key: "adoptionCount", label: "Adoption Count" },
+      { key: "viewCount", label: "View Count" },
+      { key: "annualHoursSaved", label: "Productivity Hours/Year" },
+      { key: "createdAt", label: "Created Date" },
+      { key: "modifiedAt", label: "Modified Date" },
+    ]);
+  }
+
   return (
     <div>
       <div className="page-header">
@@ -120,30 +164,49 @@ export default function Analytics() {
           </div>
         </div>
         <div className="page-header-actions">
-          <button
-            type="button"
-            className="btn btn-secondary btn-sm"
-            onClick={() =>
-              exportCsv(
-                "analytics-kaizens.csv",
-                kaizens,
-                [
-                  { key: "id", label: "ID" },
-                  { key: "title", label: "Title" },
-                  { key: "status", label: "Status" },
-                  { key: "citationCount", label: "Citations" },
-                  { key: "annualHoursSaved", label: "Hours" },
-                  {
-                    key: "owner",
-                    label: "Owner",
-                    accessor: (r) => getUser(r.ownerId)?.name,
-                  },
-                ]
-              )
-            }
-          >
-            Export report CSV
+          <button type="button" className="btn btn-secondary btn-sm" onClick={exportFullReport}>
+            Export report CSV (parity fields)
           </button>
+        </div>
+      </div>
+
+      <div className="card" style={{ marginBottom: 16 }}>
+        <div className="card-header">
+          <h3>Report parity checklist (regulatory / legacy continuity)</h3>
+        </div>
+        <div className="card-body">
+          <p className="muted" style={{ marginTop: 0, fontSize: 13 }}>
+            Study risk: reporting mechanisms must survive modernization. This checklist tracks
+            field-level readiness for existing management packs.
+          </p>
+          <div className="table-wrap">
+            <table className="data-table help-map-table">
+              <thead>
+                <tr>
+                  <th>Report field / pack</th>
+                  <th>Status</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                {reportParityFields.map((row) => (
+                  <tr key={row.field}>
+                    <td>{row.field}</td>
+                    <td>
+                      <span
+                        className={`badge ${
+                          row.status === "Ready" ? "badge-approved" : "badge-pending"
+                        }`}
+                      >
+                        {row.status}
+                      </span>
+                    </td>
+                    <td className="muted">{row.note}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
 

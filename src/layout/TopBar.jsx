@@ -7,6 +7,7 @@ import {
   IconSearch,
   IconBell,
   IconPlus,
+  IconHelp,
 } from "../components/Icons";
 
 export default function TopBar({ onToggleSidebar, onToggleCollapse }) {
@@ -83,6 +84,9 @@ export default function TopBar({ onToggleSidebar, onToggleCollapse }) {
       </form>
 
       <div className="topbar-actions">
+        <Link to="/help" className="btn-icon" aria-label="Help and training" title="Help & training">
+          <IconHelp size={18} />
+        </Link>
         <Link to="/submit" className="btn btn-primary btn-sm">
           <IconPlus size={14} />
           Submit New Kaizen

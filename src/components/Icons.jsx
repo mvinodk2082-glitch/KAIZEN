@@ -187,6 +187,34 @@ export function IconLogoMark(props) {
   );
 }
 
+export function IconHelp(props) {
+  return (
+    <Icon {...props}>
+      <circle cx="8" cy="8" r="6" />
+      <path d="M6.2 6.2a1.8 1.8 0 1 1 2.5 1.6c-.6.4-1 1-1 1.7V10" />
+      <circle cx="8" cy="12.2" r="0.6" fill="currentColor" stroke="none" />
+    </Icon>
+  );
+}
+
+export function IconShield(props) {
+  return (
+    <Icon {...props}>
+      <path d="M8 1.8 13.5 4v4.2c0 3.2-2.2 5.6-5.5 6.5C4.7 13.8 2.5 11.4 2.5 8.2V4L8 1.8Z" />
+      <path d="M5.5 8.2 7.2 9.9 10.8 6" />
+    </Icon>
+  );
+}
+
+export function IconInfo(props) {
+  return (
+    <Icon {...props}>
+      <circle cx="8" cy="8" r="6" />
+      <path d="M8 7v4.5M8 5.2v.2" />
+    </Icon>
+  );
+}
+
 /** Map route keys to icons for the sidebar */
 export const NAV_ICONS = {
   "/": IconDashboard,
@@ -198,4 +226,5 @@ export const NAV_ICONS = {
   "/teams": IconTeams,
   "/users": IconUsers,
   "/settings": IconSettings,
+  "/help": IconHelp,
 };

@@ -1013,6 +1013,196 @@ table.data-table .actions button {
   display: none;
 }
 
+/* Pilot / adoption */
+.pilot-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-3);
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-primary);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.pilot-banner-icon {
+  color: var(--color-primary);
+  display: inline-flex;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.pilot-banner-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.pilot-banner-text strong {
+  color: var(--color-text);
+  font-size: 13px;
+}
+
+.link-btn {
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--color-primary);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+.onboarding-overlay {
+  z-index: calc(var(--z-modal) + 10);
+}
+
+.onboarding-modal {
+  width: min(480px, 100%);
+}
+
+.onboarding-progress {
+  display: flex;
+  gap: 6px;
+  margin-top: var(--space-5);
+}
+
+.onboarding-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-border-strong);
+}
+
+.onboarding-dot.active {
+  background: var(--color-primary);
+  width: 20px;
+  border-radius: 4px;
+}
+
+.onboarding-dot.done {
+  background: var(--color-primary);
+  opacity: 0.45;
+}
+
+.help-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.help-list li {
+  margin-bottom: 8px;
+}
+
+.help-list strong {
+  color: var(--color-text);
+}
+
+.help-map-table {
+  font-size: 13px;
+}
+
+.help-map-table tbody tr {
+  cursor: default;
+}
+
+.help-map-table tbody tr:hover {
+  background: transparent;
+}
+
+.table-wrap .help-map-table th {
+  cursor: default;
+}
+
+/* Contextual tips + feedback (study: end-user ease) */
+.page-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-3);
+  background: #faf9f8;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.page-tip-icon {
+  color: var(--color-primary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.page-tip-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.page-tip-body strong {
+  color: var(--color-text);
+}
+
+.feedback-widget {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 900;
+}
+
+.feedback-launcher {
+  box-shadow: var(--shadow-md);
+}
+
+.feedback-panel {
+  width: min(320px, calc(100vw - 32px));
+  box-shadow: var(--shadow-md);
+}
+
+@media print {
+  .sidebar,
+  .topbar,
+  .pilot-banner,
+  .page-tip,
+  .feedback-widget,
+  .toast,
+  .no-print,
+  .drawer,
+  .drawer-overlay,
+  .onboarding-overlay {
+    display: none !important;
+  }
+
+  .app-shell,
+  .app-main,
+  .app-content {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  .help-page .card {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+}
+
 @media (max-width: 900px) {
   .hero-banner {
     grid-template-columns: 1fr 1fr;

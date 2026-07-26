@@ -11,6 +11,7 @@ const NAV = [
   { to: "/analytics", label: "Analytics" },
   { to: "/teams", label: "Teams" },
   { to: "/users", label: "User Management", roles: ["Administrator"] },
+  { to: "/help", label: "Help & training" },
   { to: "/settings", label: "Settings" },
 ];
 

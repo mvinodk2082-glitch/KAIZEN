@@ -60,10 +60,20 @@ VITE_BASE=/ npm run build
 
 ## Demo tips
 
-1. Start as **Vinod Kumar** (Employee) on Dashboard.
-2. Open **Settings** → switch role to **Administrator** or **Team Focal** to unlock Analytics / User Management and approve actions.
-3. Click any row in **All Kaizens** for the slide-over drawer; use **Open full page** for the complete detail view.
-4. **Submit Kaizen** with productivity fields and related Kaizens to see citation counts update.
+1. Start as **Vinod Kumar** (Employee) on Dashboard — complete the **layout tour** on first visit.
+2. Use **Help & training** for end-user, IT, and compliance guidance (adoption risk mitigations).
+3. Open **Settings** → switch role to **Administrator** or **Team Focal** for User Management and approve actions.
+4. Click any row in **All Kaizens** for the slide-over drawer; use **Open full page** for the complete detail view.
+5. **Submit Kaizen** with productivity fields and related Kaizens to see citation counts update.
+
+## Adoption / prediction report
+
+See `docs/FUTURE_PREDICTION_AND_ADOPTION_RESPONSE.md` for stakeholder risk analysis, upgrade readiness scores, and how the pilot UI addresses the study.
+
+```bash
+npm test                 # formula / scoring unit tests
+VITE_DEMO_MODE=false npm run build   # hide demo user/role switchers
+```
 
 ## Formulas
 
